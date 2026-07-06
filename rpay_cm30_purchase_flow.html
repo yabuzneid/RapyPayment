@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شراء جهاز CM30 — R Pay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0E8FE0; --blue-d:#0A5F9E; --blue-deep:#063A66; --blue-50:#EAF4FC; --blue-100:#D3E8F9;
+  --teal:#0E9E75; --teal-50:#E4F5EF;
+  --amber:#E08A2B; --amber-50:#FCF1E1;
+  --ink:#0F2740; --sec:#587189; --muted:#93A5B8;
+  --line:#E2E9F0; --line-2:#CFDBE6;
+  --bg:#F4F8FB; --card:#FFFFFF;
+  --radius:12px; --shadow:0 1px 2px rgba(15,39,64,.05),0 8px 24px rgba(15,39,64,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:20px 18px 60px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--blue-deep)}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:20px;transform:scaleX(-1)}
+.brand small{font-weight:500;font-size:13px;color:var(--sec)}
+.pill{background:var(--blue-50);color:var(--blue-d);border:1px solid var(--blue-100);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500}
+
+/* stepper */
+.steps{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:18px;overflow-x:auto}
+.step{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;color:var(--muted);flex:0 0 auto;background:transparent;border:none;font-family:inherit;font-size:13.5px}
+.step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:#EEF3F8;color:var(--muted);border:1px solid var(--line-2)}
+.step.done{color:var(--teal)} .step.done .n{background:var(--teal);color:#fff;border-color:var(--teal)}
+.step.active{color:var(--blue-d);font-weight:700} .step.active .n{background:var(--blue);color:#fff;border-color:var(--blue)}
+.step:not(.done):not(.active){pointer-events:none}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;min-height:360px}
+.panel{display:none;animation:fade .35s ease}
+.panel.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:24px;margin:0 0 4px} h2{font-size:19px;margin:0 0 4px}
+.eyebrow{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.3px;margin-bottom:6px}
+.lead{color:var(--sec);margin:0 0 18px;font-size:15px}
+
+/* product */
+.prod{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+@media(max-width:680px){.prod{grid-template-columns:1fr}}
+.device{background:linear-gradient(160deg,#0E8FE0,#0A5F9E);border-radius:16px;height:260px;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.device .scr{width:118px;height:190px;border-radius:16px;background:#0b1a27;border:5px solid #0d2436;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.device .scr .r{width:46px;height:46px;border-radius:12px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:26px;transform:scaleX(-1)}
+.device .scr span{color:#cfe4f5;font-size:11px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.badge{background:var(--blue-50);color:var(--blue-d);border:1px solid var(--blue-100);border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:500}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px}
+.hl div{background:#F7FAFD;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink)}
+.hl b{color:var(--blue-d);font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#FBFDFF}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--blue-d);list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";color:var(--muted)}
+details[open] summary::after{content:"▴"}
+.specgrid{padding:4px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:680px){.specgrid{grid-template-columns:1fr}}
+.specgrid .row{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:13.5px}
+.specgrid .row span:first-child{color:var(--sec)} .specgrid .row span:last-child{font-weight:500;text-align:end}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 16px}
+.chip{background:#fff;border:1px solid var(--line-2);border-radius:7px;padding:4px 9px;font-size:12.5px;color:var(--sec)}
+.subttl{font-weight:700;color:var(--ink);padding:10px 16px 4px;font-size:14px}
+
+/* compliance */
+.mtype{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px}
+.mtype button{font-family:inherit;background:#fff;border:1px solid var(--line-2);color:var(--sec);border-radius:9px;padding:9px 14px;cursor:pointer;font-size:14px}
+.mtype button.on{background:var(--blue-50);border-color:var(--blue);color:var(--blue-d);font-weight:700}
+.creq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#FBFDFF}
+.creq .q{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.creq .q .txt{flex:1;min-width:220px}
+.creq .q .txt b{display:block;font-size:14.5px}
+.creq .q .txt small{color:var(--muted);font-size:12.5px}
+.tri{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;flex:0 0 auto}
+.tri button{font-family:inherit;background:#fff;border:none;padding:7px 13px;cursor:pointer;font-size:13px;color:var(--sec);border-inline-start:1px solid var(--line)}
+.tri button:first-child{border-inline-start:none}
+.tri button.yes.on{background:var(--teal);color:#fff} .tri button.no.on{background:#D6544E;color:#fff} .tri button.unk.on{background:var(--amber);color:#fff}
+.upload{border:1.5px dashed var(--line-2);border-radius:12px;padding:16px;text-align:center;color:var(--sec);background:#F7FAFD;margin-top:6px;font-size:13.5px}
+.result{border-radius:12px;padding:14px 16px;margin-top:16px;font-weight:500;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.result.ok{background:var(--teal-50);color:#0a6b50;border:1px solid #B7E3D3}
+.result.rev{background:var(--amber-50);color:#8a5411;border:1px solid #F0D3A8}
+
+/* forms */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;color:var(--sec);margin:0 0 5px;font-weight:500}
+.field{width:100%;padding:11px 13px;border:1px solid var(--line-2);border-radius:10px;font-family:inherit;font-size:14.5px;color:var(--ink);background:#fff}
+.field:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
+.qty{display:flex;align-items:center;gap:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;width:150px}
+.qty button{font-family:inherit;width:44px;height:44px;border:none;background:#F2F7FB;font-size:20px;cursor:pointer;color:var(--blue-d)}
+.qty input{border:none;text-align:center;width:62px;height:44px;font-size:17px;font-weight:700;font-family:inherit;color:var(--ink)}
+.qty input:focus{outline:none}
+.note{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* summary / quote */
+.doc{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.doc .dh{background:var(--blue-deep);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.doc .dh b{font-size:18px} .doc .dh small{color:#bcd7ee;display:block;font-size:12.5px}
+.doc .db{padding:18px 20px}
+.two{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--sec);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.two b{color:var(--ink);display:block;font-weight:700}
+table.q{width:100%;border-collapse:collapse;font-size:13.5px}
+table.q th{background:#F2F7FB;color:var(--sec);text-align:start;padding:9px 10px;font-weight:500;border-bottom:1px solid var(--line)}
+table.q td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.totals{margin-top:12px;margin-inline-start:auto;width:min(320px,100%)}
+.totals .t{display:flex;justify-content:space-between;padding:6px 2px;font-size:14px;color:var(--sec)}
+.totals .t.g{border-top:2px solid var(--blue-deep);margin-top:6px;padding-top:10px;font-weight:800;color:var(--ink);font-size:16px}
+.bankbox{background:#F7FAFD;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--sec);margin-top:14px;line-height:1.9}
+.bankbox b{color:var(--ink)}
+.valid{background:var(--amber-50);color:#8a5411;border:1px solid #F0D3A8;border-radius:8px;padding:8px 12px;font-size:12.5px;margin-top:12px}
+
+/* payment */
+.pay-amt{text-align:center;padding:18px;background:var(--blue-deep);color:#fff;border-radius:14px;margin-bottom:18px}
+.pay-amt small{color:#bcd7ee;font-size:13px} .pay-amt b{display:block;font-size:30px;margin-top:2px}
+.methods{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.methods button{font-family:inherit;flex:1;min-width:110px;border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:12px;cursor:pointer;font-size:14px;color:var(--sec)}
+.methods button.on{border-color:var(--blue);background:var(--blue-50);color:var(--blue-d);font-weight:700}
+.securebar{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-size:12.5px;margin-top:14px}
+
+/* contract */
+.terms{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#FBFDFF;font-size:13.5px}
+.terms h3{font-size:14.5px;color:var(--blue-d);margin:14px 0 4px} .terms h3:first-child{margin-top:0}
+.terms p{margin:0 0 8px;color:var(--ink)}
+.sign-area{margin-top:16px}
+.sigpad{border:1.5px dashed var(--line-2);border-radius:12px;background:#fff;touch-action:none;width:100%;height:150px;display:block}
+.sigrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
+.link{background:none;border:none;color:var(--blue);cursor:pointer;font-family:inherit;font-size:13px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}
+.consent input{width:18px;height:18px;margin-top:4px;accent-color:var(--blue)}
+
+/* done */
+.done-hero{text-align:center;padding:10px 0 6px}
+.tick{width:74px;height:74px;border-radius:50%;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;margin:0 auto 12px;font-size:40px;border:2px solid #B7E3D3}
+.orderno{display:inline-block;background:var(--blue-50);color:var(--blue-d);border:1px solid var(--blue-100);border-radius:8px;padding:6px 14px;font-weight:700;margin-top:6px}
+.files{display:grid;gap:10px;margin:22px 0}
+.file{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#FBFDFF}
+.file .l{display:flex;align-items:center;gap:11px}
+.file .ic{width:38px;height:38px;border-radius:9px;background:var(--blue-50);color:var(--blue-d);display:grid;place-items:center;font-size:18px;font-weight:700}
+.file small{color:var(--muted);font-size:12px;display:block}
+.next{background:#F7FAFD;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--sec)}
+.next b{color:var(--ink)}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.btn{font-family:inherit;font-size:15px;font-weight:700;padding:12px 24px;border-radius:11px;cursor:pointer;border:1px solid transparent}
+.btn.primary{background:var(--blue);color:#fff} .btn.primary:hover{background:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--sec);border-color:var(--line-2)} .btn.ghost:hover{border-color:var(--blue);color:var(--blue-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.wide{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.demo-tag{font-size:11px;background:#EEF3F8;color:var(--muted);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-inline-start:6px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark">R</span> R Pay <small>· شراء جهاز CM30</small></div>
+    <span class="pill" id="stepPill">الخطوة 1 من 7</span>
+  </div>
+
+  <nav class="steps" id="stepper"></nav>
+
+  <div class="card">
+    <!-- STEP 1: PRODUCT -->
+    <section class="panel show" data-step="0">
+      <div class="eyebrow">جهاز المدفوعات الذكي</div>
+      <h1>CM30 — وحدة دفع أندرويد متكاملة</h1>
+      <p class="lead">مصمّم لبيئات الألعاب والترفيه والبيع الذاتي — يجمع اتصالاً غنياً وعتاداً متيناً مجرّباً ميدانياً في وحدة واحدة.</p>
+      <div class="prod">
+        <div class="device"><div class="scr"><div class="r">R</div><span>Click to pay</span><span>إضغط للدفع</span></div></div>
+        <div>
+          <div class="badges">
+            <span class="badge">Android 14</span><span class="badge">IP65 / IK09</span>
+            <span class="badge">PCI PTS 6.X</span><span class="badge">EMV L1 &amp; L2</span>
+          </div>
+          <div class="hl">
+            <div><b>شاشة 5"</b> لمس IPS · 1280×720</div>
+            <div><b>NFC وتلامسي</b> دفع فائق السرعة</div>
+            <div><b>4G + Wi‑Fi</b> اتصال دائم مستقر</div>
+            <div><b>MDB · RS‑232</b> تكامل مع الماكينات</div>
+            <div><b>mada · Visa · Apple Pay</b> محافظ رقمية</div>
+            <div><b>GPS</b> تتبّع جغرافي للجهاز</div>
+          </div>
+          <details>
+            <summary>المواصفات التفصيلية الكاملة</summary>
+            <div class="specgrid">
+              <div class="row"><span>نظام التشغيل</span><span>Android 14.0</span></div>
+              <div class="row"><span>المعالج</span><span>Quad‑Core A53 2.0GHz</span></div>
+              <div class="row"><span>الذاكرة</span><span>2GB RAM + 32GB ROM</span></div>
+              <div class="row"><span>الشاشة</span><span>5" IPS · 1280×720</span></div>
+              <div class="row"><span>منفذ الشحن</span><span>USB‑C · 5V/2A</span></div>
+              <div class="row"><span>فتحات البطاقات</span><span>µSD · 2×SIM · 4×PSAM</span></div>
+              <div class="row"><span>قارئ البطاقات</span><span>Chip/IC · NFC</span></div>
+              <div class="row"><span>الكاميرا</span><span>5MP أمامية</span></div>
+              <div class="row"><span>الملاحة</span><span>GPS · BeiDou · Glonass</span></div>
+              <div class="row"><span>الحماية الفيزيائية</span><span>IP65 · IK09</span></div>
+              <div class="row"><span>حرارة التشغيل</span><span>‑10°C إلى +50°C</span></div>
+              <div class="row"><span>حرارة التخزين</span><span>‑20°C إلى +70°C</span></div>
+              <div class="row"><span>الرطوبة</span><span>5–95% دون تكثّف</span></div>
+              <div class="row"><span>GMS</span><span>مدعوم</span></div>
+            </div>
+            <div class="subttl">المنافذ والاتصال</div>
+            <div class="chips">
+              <span class="chip">2× RS‑232</span><span class="chip">LAN 100Mbps</span><span class="chip">USB‑C</span>
+              <span class="chip">USB‑A HOST</span><span class="chip">MDB Master/Slave</span><span class="chip">SIM×2</span>
+              <span class="chip">PSAM×4</span><span class="chip">Micro SD</span><span class="chip">SMA×3</span>
+              <span class="chip">Digital I/O</span><span class="chip">Wi‑Fi 2.4/5GHz</span><span class="chip">2G/3G/4G</span><span class="chip">Bluetooth</span>
+            </div>
+            <div class="subttl">الشهادات والمدفوعات المقبولة</div>
+            <div class="chips">
+              <span class="chip">PCI PTS 6.X</span><span class="chip">EMV L1&amp;L2 · CL L1</span><span class="chip">Paypass/Paywave</span>
+              <span class="chip">CE·RoHS·FCC·ATEX</span>
+              <span class="chip">mada</span><span class="chip">GCCNET</span><span class="chip">Visa</span><span class="chip">Mastercard</span>
+              <span class="chip">Amex</span><span class="chip">Apple Pay</span><span class="chip">Samsung Pay</span>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: COMPATIBILITY -->
+    <section class="panel" data-step="1">
+      <div class="eyebrow">فحص التوافق</div>
+      <h1>هل ماكينتك جاهزة لـ CM30؟</h1>
+      <p class="lead">جاوب بشكل سريع — لسنا بحاجة لتعبئة الـ ٢٧ بنداً الآن. إن لم تكن متأكداً من بند، اختر «لست متأكد» وسنساعدك.</p>
+
+      <div class="subttl" style="padding-inline:0">نوع الماكينة</div>
+      <div class="mtype" id="mtype">
+        <button data-t="ألعاب أركيد">ألعاب أركيد</button>
+        <button data-t="بيع ذاتي">بيع ذاتي (Vending)</button>
+        <button data-t="ماكينة كرين">كرين / جوائز</button>
+        <button data-t="كشك خدمة">كشك خدمة ذاتية</button>
+        <button data-t="أخرى">أخرى</button>
+      </div>
+
+      <div id="reqs"></div>
+
+      <div class="upload">
+        <b>عندك نموذج توافق موقّع من مورّد الماكينة؟</b><br>
+        ارفع Vendor Technical Compliance Form (PDF) وتخطَّ الأسئلة أعلاه.
+        <div style="margin-top:8px"><button class="btn ghost" onclick="fakeUpload(this)">اختيار ملف…</button></div>
+      </div>
+
+      <div class="result ok" id="compResult" style="display:none"></div>
+    </section>
+
+    <!-- STEP 3: QUANTITY & DETAILS -->
+    <section class="panel" data-step="2">
+      <div class="eyebrow">الكمية وبيانات المنشأة</div>
+      <h1>كم جهاز CM30 تحتاج؟</h1>
+      <p class="lead">حدّد الكمية وسيُحسب السعر لحظياً، وأدخل بيانات منشأتك — سنستخدمها في عرض السعر والعقد والفاتورة.</p>
+
+      <div style="display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-bottom:20px">
+        <div>
+          <label class="f">الكمية</label>
+          <div class="qty">
+            <button onclick="setQty(-1)">−</button>
+            <input id="qty" value="1" readonly>
+            <button onclick="setQty(1)">+</button>
+          </div>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <label class="f">الإجمالي (شامل الضريبة) <span class="demo-tag">سعر توضيحي</span></label>
+          <div style="font-size:28px;font-weight:800;color:var(--blue-deep)" id="liveTotal">1,800.90 ﷼</div>
+          <div class="note" id="liveBreak">1 × 1,566.00 صافي + 15% ضريبة</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div><label class="f">اسم المنشأة</label><input class="field" id="f_name" placeholder="مؤسسة / شركة"></div>
+        <div><label class="f">رقم السجل التجاري (موحّد)</label><input class="field" id="f_cr" placeholder="10xxxxxxxx"></div>
+        <div><label class="f">الرقم الضريبي (اختياري)</label><input class="field" id="f_vat" placeholder="3xxxxxxxxxxxxxx"></div>
+        <div><label class="f">اسم المسؤول</label><input class="field" id="f_person" placeholder="الاسم"></div>
+        <div><label class="f">رقم الجوال</label><input class="field" id="f_phone" placeholder="05xxxxxxxx"></div>
+        <div><label class="f">البريد الإلكتروني</label><input class="field" id="f_email" placeholder="name@company.com"></div>
+        <div><label class="f">مدينة التركيب</label><input class="field" id="f_city" placeholder="الرياض"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4: QUOTE -->
+    <section class="panel" data-step="3">
+      <div class="eyebrow">عرض السعر</div>
+      <h1>راجع عرض السعر</h1>
+      <p class="lead">هذا ملخّص التسعير. يمكنك إرساله على واتساب أو البريد لمراجعته داخلياً قبل الدفع.</p>
+      <div class="doc">
+        <div class="dh">
+          <div><b>شركة ملاهي الرفاهية</b><small>الرياض، المملكة العربية السعودية · rpay@malahi.com</small></div>
+          <div style="text-align:end"><small>الرقم الضريبي 300127479700003</small><small>السجل التجاري 1010251305</small></div>
+        </div>
+        <div class="db">
+          <div class="two">
+            <div>العميل<b id="q_name">—</b><span id="q_cr" style="font-size:12px;color:var(--muted)"></span></div>
+            <div style="text-align:end">التاريخ<b id="q_date">—</b>المدة: 12 شهراً</div>
+          </div>
+          <table class="q">
+            <thead><tr><th>الوصف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead>
+            <tbody><tr>
+              <td><b>جهاز مدفوعات ملاهي CM30</b><br><span style="color:var(--sec);font-size:12.5px">شاشة لمس · NFC وتلامسي · 4G · MDB/RS‑232 · تحكم وتقارير عبر بوابة R Pay · إدارة مخزون</span></td>
+              <td id="q_qty">1</td><td>1,566.00 ﷼</td><td id="q_line">1,566.00 ﷼</td>
+            </tr></tbody>
+          </table>
+          <div class="totals">
+            <div class="t"><span>المجموع الفرعي</span><span id="q_sub">1,566.00 ﷼</span></div>
+            <div class="t"><span>ضريبة القيمة المضافة 15%</span><span id="q_vat">234.90 ﷼</span></div>
+            <div class="t g"><span>الإجمالي شامل الضريبة</span><span id="q_total">1,800.90 ﷼</span></div>
+          </div>
+          <div class="valid">صلاحية عرض السعر: 14 يوماً من تاريخ إصداره. <span class="demo-tag">أرقام توضيحية</span></div>
+          <div class="bankbox">
+            <b>طريقة السداد — تحويل بنكي (البنك العربي الوطني):</b><br>
+            اسم الحساب: MALAHI CO · رقم الحساب: 0108057189910034<br>
+            IBAN: SA2030400108057189910034 · SWIFT: ARNBSARI
+          </div>
+          <div class="actions">
+            <button class="btn ghost" onclick="toast('تم تجهيز الإرسال على واتساب (نموذج)')">إرسال على واتساب</button>
+            <button class="btn ghost" onclick="toast('تم تجهيز الإرسال بالبريد (نموذج)')">إرسال بالبريد</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: PAYMENT -->
+    <section class="panel" data-step="4">
+      <div class="eyebrow">الدفع الآمن</div>
+      <h1>إتمام الدفع عبر Moyasar</h1>
+      <p class="lead">اختر وسيلة الدفع وأكمل العملية. يتم التحقق من الدفع من جهة الخادم قبل الانتقال لتوقيع العقد.</p>
+      <div class="pay-amt"><small>المبلغ المستحق (شامل الضريبة)</small><b id="payAmt">1,800.90 ﷼</b></div>
+      <div class="methods" id="methods">
+        <button class="on" data-m="mada">mada</button>
+        <button data-m="card">بطاقة ائتمانية</button>
+        <button data-m="apple">Apple Pay</button>
+      </div>
+      <div id="cardFields">
+        <div style="margin-bottom:12px"><label class="f">اسم حامل البطاقة</label><input class="field" placeholder="الاسم كما على البطاقة"></div>
+        <div style="margin-bottom:12px"><label class="f">رقم البطاقة</label><input class="field" placeholder="•••• •••• •••• ••••"></div>
+        <div class="grid2">
+          <div><label class="f">تاريخ الانتهاء</label><input class="field" placeholder="MM/YY"></div>
+          <div><label class="f">CVC</label><input class="field" placeholder="•••"></div>
+        </div>
+      </div>
+      <div class="securebar">🔒 اتصال مشفّر · متوافق مع PCI عبر Moyasar <span class="demo-tag">واجهة نموذجية</span></div>
+    </section>
+
+    <!-- STEP 6: CONTRACT -->
+    <section class="panel" data-step="5">
+      <div class="eyebrow">توقيع العقد</div>
+      <h1>عقد تمليك جهاز CM30</h1>
+      <p class="lead">تم الدفع بنجاح. راجع بنود العقد ثم وقّع إلكترونياً لاعتماده.</p>
+      <div class="two" style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px">
+        <div>الطرف الأول (الشركة)<b>شركة ملاهي الرفاهية للترفيه</b><span style="font-size:12px;color:var(--muted)">ممثلها: محمد الشثري</span></div>
+        <div style="text-align:end">الطرف الثاني (التاجر)<b id="c_name">—</b><span style="font-size:12px;color:var(--muted)" id="c_cr"></span></div>
+      </div>
+      <div class="terms">
+        <h3>1 · نطاق الخدمة</h3><p>تقدّم شركة ملاهي الرفاهية خدمات البيع بالنيابة عن التاجر والتحكم عن بُعد بمكائن البيع الذاتي عبر الجهاز والتطبيق، بما يشمل «تطبيق ملاهي» و«بوابة ملاهي».</p>
+        <h3>2 · مدة الاتفاقية</h3><p>مدة العقد 12 شهراً تبدأ من أول يوم تشغيل فعلي لأي من الأجهزة المشمولة، قابلة للتجديد التلقائي سنوياً. عدم الرغبة في التجديد يتطلب طلباً خطياً قبل انتهاء العقد بما لا يقل عن 60 يوماً.</p>
+        <h3>3 · التزامات الشركة</h3><p>ربط جهاز ملاهي بماكينة البيع الذاتي وتركيبه، واستبداله عند وجود خلل غير ناتج عن سوء الاستخدام طوال مدة العقد، وضمان تشغيل كافة المنتجات والخدمات الواردة في عرض السعر وتحديثها باستمرار.</p>
+        <h3>4 · التزامات التاجر</h3><p>تزويد الشركة بنسخة سارية من السجل التجاري برقم موحّد، وتمكينها من الوصول للمكائن للتركيب والتحديث، ودفع الرسوم المتفق عليها، والمحافظة على الجهاز وتحمّل تكاليف الضرر في حال سوء الاستخدام، وعدم نقل الجهاز أو التنازل عنه لطرف ثالث إلا بموافقة خطية من الشركة.</p>
+        <h3>5 · آلية الدفع والرسوم</h3><p>يتم الدفع بالكامل (100%) مقدماً بمبلغ شامل ضريبة القيمة المضافة عن كل سنة.</p>
+        <h3>6 · إنهاء الاتفاقية</h3><p>يحق لأي طرف الإنهاء عند الإخلال الجوهري بالشروط وعدم معالجته خلال 60 يوماً من الإشعار، مع سداد التاجر لكافة الالتزامات المستحقة حتى نهاية المدة.</p>
+        <h3>7 · تعديل شروط العقد</h3><p>لشركة ملاهي الحق في تعديل الشروط والرسوم بإشعار التاجر عبر البريد أو الرسائل النصية قبل 60 يوماً، ويُعدّ عدم الرد خلال المدة قبولاً صريحاً.</p>
+        <h3>8 · السرية والملكية الفكرية</h3><p>يلتزم الطرفان بسرية المعلومات إلا في الحالات النظامية والقضائية. وجميع الحقوق التقنية والمحتوى المتعلقة بـ«تطبيق ملاهي» و«بوابة ملاهي» مملوكة بالكامل للشركة.</p>
+        <h3>9 · القوة القاهرة والتحكيم</h3><p>لا مسؤولية عن التأخير الناتج عن ظروف خارجة عن الإرادة مع الإشعار خلال 72 ساعة. تخضع الاتفاقية للأنظمة السعودية، وتُحل النزاعات ودياً خلال 30 يوم عمل، وإلا عبر المركز السعودي للتحكيم التجاري بالرياض.</p>
+      </div>
+
+      <div class="sign-area">
+        <label class="f">توقيع التاجر</label>
+        <canvas class="sigpad" id="sig"></canvas>
+        <div class="sigrow"><span id="sigHint">وقّع بإصبعك أو بالفأرة داخل الإطار</span><button class="link" onclick="clearSig()">مسح التوقيع</button></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="agree" onchange="syncNav()"><span>أقرّ بأنني قرأت وفهمت وقبلت كامل الشروط والأحكام الواردة في هذا العقد.</span></label>
+    </section>
+
+    <!-- STEP 7: DONE -->
+    <section class="panel" data-step="6">
+      <div class="done-hero">
+        <div class="tick">✓</div>
+        <h1>تم إنشاء طلبك وتوقيع العقد</h1>
+        <p class="lead">أُرسلت نسخة من المستندات إلى بريدك ورقم واتساب، وهي متاحة للتحميل من حسابك.</p>
+        <div class="orderno" id="orderNo">RPAY‑CM30‑000000</div>
+      </div>
+      <div class="files">
+        <div class="file"><div class="l"><div class="ic">PDF</div><div><b>عقد التمليك الموقّع</b><small>مُوقّع من الطرفين · معتمد</small></div></div><button class="btn ghost" onclick="toast('تحميل نموذجي')">تحميل</button></div>
+        <div class="file"><div class="l"><div class="ic">﷼</div><div><b>الفاتورة الضريبية</b><small>متوافقة مع هيئة الزكاة والضريبة (ZATCA)</small></div></div><button class="btn ghost" onclick="toast('تحميل نموذجي')">تحميل</button></div>
+        <div class="file"><div class="l"><div class="ic">✓</div><div><b>إيصال الدفع</b><small>عبر Moyasar</small></div></div><button class="btn ghost" onclick="toast('تحميل نموذجي')">تحميل</button></div>
+      </div>
+      <div class="next"><b>الخطوة التالية:</b> سيتواصل فريق R Pay لجدولة الشحن والتركيب وتفعيل الجهاز على بوابة R Pay. تبدأ مدة العقد (12 شهراً) من أول يوم تشغيل فعلي.</div>
+      <div style="text-align:center;margin-top:18px"><button class="btn ghost" onclick="restart()">بدء طلب جديد</button></div>
+    </section>
+
+    <!-- NAV -->
+    <div class="nav" id="navRow">
+      <button class="btn ghost" id="backBtn" onclick="go(-1)">رجوع</button>
+      <button class="btn primary" id="nextBtn" onclick="go(1)">متابعة</button>
+    </div>
+  </div>
+
+  <div class="foot">نموذج تفاعلي لمسار الشراء — R Pay · CM30 · المحتوى مأخوذ من مستندات المشروع، والأرقام توضيحية.</div>
+</div>
+
+<script>
+const TITLES=['المنتج','التوافق','الكمية','عرض السعر','الدفع','العقد','تمّ'];
+let step=0, maxReached=0;
+const NET=1566.00, VAT=0.15;
+const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ﷼';
+
+/* stepper build */
+const stepper=document.getElementById('stepper');
+TITLES.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.className='step'; b.innerHTML=`<span class="n">${i+1}</span>${t}`;
+  b.onclick=()=>{ if(i<=maxReached) goto(i); };
+  stepper.appendChild(b);
+});
+
+/* compliance requirements */
+const REQS=[
+  {b:'واجهات الاتصال', s:'دعم MDB و RS‑232 و Digital I/O و Coin Meter'},
+  {b:'الكهرباء', s:'جهد التشغيل 12–24 فولت DC · أقصى تيار 2A لكل منفذ'},
+  {b:'بروتوكول MDB', s:'الإصدار 4.2 فأعلى · وضع Slave'},
+  {b:'Digital I/O', s:'تغذية 12V · مدخلات ≤ 5V · مخرج 5V (نبضة 100ms/دورة 150ms)'},
+  {b:'منفذ RS‑232', s:'منفذ تسلسلي مخصّص ثنائي الاتجاه'},
+  {b:'Coin Meter', s:'مخرج 12V مع نبضات تحقّق للعمليات'},
+];
+const answers=Array(REQS.length).fill(null);
+const reqsEl=document.getElementById('reqs');
+REQS.forEach((r,i)=>{
+  const d=document.createElement('div'); d.className='creq';
+  d.innerHTML=`<div class="q"><div class="txt"><b>${r.b}</b><small>${r.s}</small></div>
+   <div class="tri" data-i="${i}">
+     <button class="yes">نعم</button><button class="unk">لست متأكد</button><button class="no">لا</button>
+   </div></div>`;
+  reqsEl.appendChild(d);
+});
+reqsEl.querySelectorAll('.tri').forEach(tri=>{
+  const i=+tri.dataset.i;
+  tri.querySelectorAll('button').forEach(btn=>{
+    btn.onclick=()=>{
+      tri.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      btn.classList.add('on');
+      answers[i]=btn.classList.contains('yes')?'yes':btn.classList.contains('no')?'no':'unk';
+      evalComp();
+    };
+  });
+});
+document.querySelectorAll('#mtype button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#mtype button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); evalComp();
+});
+let vendorUploaded=false;
+function fakeUpload(btn){vendorUploaded=true; btn.textContent='✓ تم رفع النموذج'; btn.classList.add('primary'); evalComp();}
+function evalComp(){
+  const res=document.getElementById('compResult');
+  if(vendorUploaded){res.style.display='flex';res.className='result ok';res.innerHTML='✅ تم استلام نموذج التوافق الموقّع — جاهز للمتابعة.';return;}
+  const answered=answers.filter(a=>a!==null).length;
+  if(answered===0){res.style.display='none';return;}
+  const hasNo=answers.includes('no'), hasUnk=answers.includes('unk'), allYes=answers.every(a=>a==='yes');
+  res.style.display='flex';
+  if(allYes){res.className='result ok';res.innerHTML='✅ ماكينتك متوافقة مع متطلبات CM30 — يمكنك المتابعة مباشرة.';}
+  else if(hasNo){res.className='result rev';res.innerHTML='⚠️ يوجد بند غير متوافق. سيُحفظ طلبك ويتواصل فريق R Pay لمراجعة البدائل الممكنة قبل الطلب.';}
+  else if(hasUnk){res.className='result rev';res.innerHTML='ℹ️ بعض البنود «غير متأكد». يمكنك المتابعة، وسيساعدك الفريق على تأكيدها فنياً.';}
+}
+
+/* quantity + pricing */
+let qty=1;
+function setQty(d){qty=Math.max(1,qty+d);document.getElementById('qty').value=qty;price();}
+function price(){
+  const sub=NET*qty, vat=sub*VAT, tot=sub+vat;
+  document.getElementById('liveTotal').textContent=fmt(tot);
+  document.getElementById('liveBreak').textContent=`${qty} × 1,566.00 صافي + 15% ضريبة`;
+  document.getElementById('q_qty').textContent=qty;
+  document.getElementById('q_line').textContent=fmt(sub);
+  document.getElementById('q_sub').textContent=fmt(sub);
+  document.getElementById('q_vat').textContent=fmt(vat);
+  document.getElementById('q_total').textContent=fmt(tot);
+  document.getElementById('payAmt').textContent=fmt(tot);
+}
+
+/* payment method toggle */
+document.querySelectorAll('#methods button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#methods button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('cardFields').style.display=b.dataset.m==='apple'?'none':'block';
+});
+
+/* signature pad */
+let sigCanvas,sigCtx,drawing=false,signed=false;
+function initSig(){
+  sigCanvas=document.getElementById('sig');
+  const r=sigCanvas.getBoundingClientRect();
+  sigCanvas.width=r.width; sigCanvas.height=150;
+  sigCtx=sigCanvas.getContext('2d');
+  sigCtx.strokeStyle='#0A5F9E'; sigCtx.lineWidth=2.4; sigCtx.lineCap='round'; sigCtx.lineJoin='round';
+  const pos=e=>{const b=sigCanvas.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:t.clientX-b.left,y:t.clientY-b.top};};
+  const start=e=>{drawing=true;const p=pos(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);e.preventDefault();};
+  const move=e=>{if(!drawing)return;const p=pos(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();signed=true;document.getElementById('sigHint').textContent='تم التوقيع';syncNav();e.preventDefault();};
+  const end=()=>drawing=false;
+  sigCanvas.onmousedown=start;sigCanvas.onmousemove=move;window.addEventListener('mouseup',end);
+  sigCanvas.ontouchstart=start;sigCanvas.ontouchmove=move;sigCanvas.ontouchend=end;
+}
+function clearSig(){if(sigCtx){sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height);signed=false;document.getElementById('sigHint').textContent='وقّع بإصبعك أو بالفأرة داخل الإطار';syncNav();}}
+
+/* navigation */
+function fillDocs(){
+  const name=document.getElementById('f_name').value.trim()||'—';
+  const cr=document.getElementById('f_cr').value.trim();
+  document.getElementById('q_name').textContent=name;
+  document.getElementById('q_cr').textContent=cr?('س.ت '+cr):'';
+  document.getElementById('q_date').textContent=new Date().toLocaleDateString('en-GB');
+  document.getElementById('c_name').textContent=name;
+  document.getElementById('c_cr').textContent=cr?('س.ت '+cr):'';
+}
+function syncNav(){
+  const next=document.getElementById('nextBtn'), back=document.getElementById('backBtn');
+  back.style.visibility=step===0?'hidden':'visible';
+  document.getElementById('navRow').style.display=step===6?'none':'flex';
+  if(step===5){ next.disabled=!(signed && document.getElementById('agree').checked); next.textContent='توقيع واعتماد العقد'; }
+  else if(step===4){ next.disabled=false; next.textContent='ادفع الآن'; }
+  else if(step===1){ next.disabled=false; next.textContent='متابعة'; }
+  else { next.disabled=false; next.textContent='متابعة'; }
+}
+function render(){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',+p.dataset.step===step));
+  document.querySelectorAll('.step').forEach((s,i)=>{s.classList.toggle('active',i===step);s.classList.toggle('done',i<maxReached||(i<step));});
+  document.getElementById('stepPill').textContent=`الخطوة ${step+1} من 7`;
+  if(step===2)price();
+  if(step===3||step===5)fillDocs();
+  if(step===5)setTimeout(initSig,60);
+  if(step===6)document.getElementById('orderNo').textContent='RPAY‑CM30‑'+String(Math.floor(100000+Math.random()*899999));
+  syncNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goto(i){step=i;maxReached=Math.max(maxReached,step);render();}
+function go(d){
+  const n=step+d;
+  if(n<0)return;
+  if(n>6){return;}
+  step=n; maxReached=Math.max(maxReached,step); render();
+}
+function restart(){step=0;maxReached=0;render();}
+
+/* toast */
+function toast(msg){
+  const t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0F2740;color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.2)';
+  document.body.appendChild(t); setTimeout(()=>t.remove(),1900);
+}
+
+render();
+</script>
+</body>
+</html>
